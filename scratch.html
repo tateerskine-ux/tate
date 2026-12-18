@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Iron &amp; Percentages | Tate's 5/3/1 Page</title>
+  <link rel="stylesheet" href="css/scratch.css">
+  <!-- Tableau Embedding API (v3) for the live, interactive viz -->
+  <script type="module" src="https://public.tableau.com/javascripts/api/tableau.embedding.3.latest.min.js"></script>
+</head>
+<body id="top">
+
+  <!-- Div 1: navigation -->
+  <div class="navbar">
+    <span class="brand">IRON &amp; PERCENTAGES</span>
+    <div>
+      <a href="index.html">&larr; Professional Site</a>
+      <a href="#program">Program</a>
+      <a href="#video">Video</a>
+      <a href="#data">Data</a>
+      <a href="app.html">Bull or Bear App</a>
+    </div>
+  </div>
+
+  <!-- Div 2: hero -->
+  <div class="hero">
+    <h1>Getting Strong, One Percentage at a Time</h1>
+    <p>Lifting is one of my favorite hobbies. Right now I'm running a 4-day 5/3/1 program built around the squat, bench, deadlift and overhead press. This page covers how it works and why I like it.</p>
+    <img src="images/barbell.svg" alt="Illustration of a loaded barbell with the words 5/3/1">
+  </div>
+
+  <!-- Div 3: main content -->
+  <div class="container">
+
+    <div class="card toc">
+      <h2>On This Page</h2>
+      <ol>
+        <li><a href="#why">Why 5/3/1?</a></li>
+        <li><a href="#program">My 4-day split</a></li>
+        <li><a href="#percentages">The monthly wave</a></li>
+        <li><a href="#video">Hear it from the creator</a></li>
+        <li><a href="#data">Does bodyweight matter? (live Tableau viz)</a></li>
+        <li><a href="#app">Try my web app</a></li>
+      </ol>
+    </div>
+
+    <div class="card" id="why">
+      <h2>Why 5/3/1?</h2>
+      <p>Jim Wendler designed 5/3/1 around one simple idea: start lighter than you think you should and progress slowly. Every lift is based on a <strong>training max</strong>, which is about 90% of your true one-rep max. That way most of your work is at weights you can move with good form.</p>
+      <p>Each week's last set is an "as many reps as possible" (AMRAP) set. That's where you chase rep PRs. After every three-week wave, you add 5 lb to your upper-body training max and 10 lb to your lower-body training max, then start over.</p>
+    </div>
+
+    <div class="card" id="program">
+      <h2>My 4-Day Split</h2>
+      <!-- Ordered list with unordered lists nested inside -->
+      <ol class="split">
+        <li>Day 1: Overhead Press
+          <ul>
+            <li>5/3/1 main sets</li>
+            <li>Chin-ups</li>
+            <li>Dips</li>
+          </ul>
+        </li>
+        <li>Day 2: Deadlift
+          <ul>
+            <li>5/3/1 main sets</li>
+            <li>Romanian deadlifts</li>
+            <li>Hanging leg raises</li>
+          </ul>
+        </li>
+        <li>Day 3: Bench Press
+          <ul>
+            <li>5/3/1 main sets</li>
+            <li>Dumbbell rows</li>
+            <li>Incline dumbbell press</li>
+          </ul>
+        </li>
+        <li>Day 4: Squat
+          <ul>
+            <li>5/3/1 main sets</li>
+            <li>Lunges</li>
+            <li>Back extensions</li>
+          </ul>
+        </li>
+      </ol>
+      <p class="note">I track every set in a spreadsheet so I can see my training maxes go up each cycle.</p>
+    </div>
+
+    <div class="card" id="percentages">
+      <h2>The Monthly Wave</h2>
+      <p>All percentages are of the training max. "+" means the last set is AMRAP.</p>
+      <table>
+        <tr>
+          <th>Week</th>
+          <th>Set 1</th>
+          <th>Set 2</th>
+          <th>Set 3</th>
+        </tr>
+        <tr>
+          <td>1 (5s)</td>
+          <td>65% &times; 5</td>
+          <td>75% &times; 5</td>
+          <td class="amrap">85% &times; 5+</td>
+        </tr>
+        <tr>
+          <td>2 (3s)</td>
+          <td>70% &times; 3</td>
+          <td>80% &times; 3</td>
+          <td class="amrap">90% &times; 3+</td>
+        </tr>
+        <tr>
+          <td>3 (5/3/1)</td>
+          <td>75% &times; 5</td>
+          <td>85% &times; 3</td>
+          <td class="amrap">95% &times; 1+</td>
+        </tr>
+        <tr>
+          <td>4 (Deload)</td>
+          <td>40% &times; 5</td>
+          <td>50% &times; 5</td>
+          <td>60% &times; 5</td>
+        </tr>
+      </table>
+      <p><a href="#top">Back to top &uarr;</a></p>
+    </div>
+
+    <div class="card" id="video">
+      <h2>Hear It From the Creator</h2>
+      <p>Jim Wendler on the most common mistakes people make running 5/3/1:</p>
+      <div class="video-wrap">
+        <iframe src="https://www.youtube.com/embed/jPb3wuZxapM"
+                title="5/3/1 Most Common Mistakes - Jim Wendler"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                referrerpolicy="strict-origin-when-cross-origin"
+                allowfullscreen></iframe>
+      </div>
+    </div>
+
+    <div class="card" id="data">
+      <h2>Does Bodyweight Matter?</h2>
+      <p>This interactive Tableau dashboard by Hafeez Sanusi uses competition data from OpenPowerlifting to compare lifters' bodyweight with their Wilks score, a formula that compares strength across weight classes. Hover over the points to explore.</p>
+      <tableau-viz id="tableauViz"
+        src="https://public.tableau.com/views/DoesBodyweightInfluencePowerliftersCapabilities/DoesBodyweightInfluencePowerliftersCapabilities"
+        width="100%" height="720" toolbar="bottom" hide-tabs>
+      </tableau-viz>
+      <p class="note">Viz: <a href="https://public.tableau.com/views/DoesBodyweightInfluencePowerliftersCapabilities/DoesBodyweightInfluencePowerliftersCapabilities" target="_blank" rel="noopener">view on Tableau Public</a></p>
+    </div>
+
+    <div class="card" id="app">
+      <h2>Try My Web App</h2>
+      <p>Outside the gym I'm into business and markets, so I built a stock-prediction game with AI. Think a stock will go up or down? Prove it over 30 days.</p>
+      <a class="btn" href="app.html">Play Bull or Bear &rarr;</a>
+    </div>
+
+  </div>
+
+  <!-- Div: footer -->
+  <div class="footer">
+    <a href="index.html">Back to my professional site</a> &middot; <a href="#top">Back to top</a>
+  </div>
+
+</body>
+</html>
