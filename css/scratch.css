@@ -1,0 +1,195 @@
+/* scratch.css — hand-written stylesheet for the Iron & Percentages page */
+
+/* 1. Page-wide background, font family and font color */
+body {
+  margin: 0;
+  background-color: #14161a;
+  color: #e8e8e8;
+  font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  line-height: 1.6;
+}
+
+/* 2. Headings use a heavier display font and an accent color */
+h1, h2, h3 {
+  font-family: "Arial Black", Impact, "Helvetica Neue", sans-serif;
+  color: #ffffff;
+  letter-spacing: 0.5px;
+  margin-top: 0;
+}
+
+h2 {
+  color: #ff5a4f;
+  border-bottom: 2px solid #2e333b;
+  padding-bottom: 6px;
+}
+
+/* 3. Links */
+a {
+  color: #6fa3ff;
+}
+a:hover {
+  color: #ff5a4f;
+}
+
+/* 4. Top navigation bar (div) */
+.navbar {
+  background-color: #0d0e11;
+  padding: 14px 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  border-bottom: 3px solid #d6453d;
+}
+.navbar .brand {
+  font-family: "Arial Black", Impact, sans-serif;
+  color: #ffffff;
+  font-size: 1.1rem;
+}
+.navbar a {
+  color: #e8e8e8;
+  text-decoration: none;
+  margin-left: 18px;
+  font-weight: 600;
+}
+.navbar a:hover {
+  color: #ff5a4f;
+}
+
+/* 5. Hero banner (div) */
+.hero {
+  text-align: center;
+  padding: 50px 20px 30px;
+  background: linear-gradient(180deg, #1c1f24 0%, #14161a 100%);
+}
+.hero h1 {
+  font-size: 2.6rem;
+  margin-bottom: 8px;
+}
+.hero p {
+  color: #b9bec6;
+  font-size: 1.15rem;
+  margin: 0 auto 24px;
+  max-width: 640px;
+}
+.hero img {
+  width: 100%;
+  max-width: 560px;
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+}
+
+/* 6. Main wrapper (div) */
+.container {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 10px 20px 40px;
+}
+
+/* 7. Content cards (div) */
+.card {
+  background-color: #1c1f24;
+  border: 1px solid #2e333b;
+  border-radius: 12px;
+  padding: 24px 28px;
+  margin: 28px 0;
+}
+
+/* 8. Table of contents */
+.toc ol {
+  margin: 0;
+  padding-left: 22px;
+}
+.toc li {
+  margin: 4px 0;
+}
+
+/* 9. Lists for the training split */
+.split > li {
+  margin-bottom: 14px;
+  font-weight: 700;
+  color: #ffffff;
+}
+.split ul {
+  font-weight: 400;
+  color: #cfd3d9;
+  margin-top: 6px;
+}
+
+/* 10. Percentage table */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 10px;
+}
+th, td {
+  text-align: center;
+  padding: 10px;
+  border-bottom: 1px solid #2e333b;
+}
+th {
+  background-color: #0d0e11;
+  color: #ff5a4f;
+  font-family: "Arial Black", Impact, sans-serif;
+  font-weight: normal;
+}
+td.amrap {
+  color: #e7b84a;
+  font-weight: 700;
+}
+
+/* 11. Responsive video wrapper (div) */
+.video-wrap {
+  position: relative;
+  padding-bottom: 56.25%; /* 16:9 */
+  height: 0;
+  overflow: hidden;
+  border-radius: 10px;
+}
+.video-wrap iframe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+/* 12. Callout text */
+.note {
+  color: #9aa1ab;
+  font-size: 0.95rem;
+}
+
+/* 13. Big call-to-action button for the app */
+.btn {
+  display: inline-block;
+  background-color: #d6453d;
+  color: #ffffff;
+  padding: 12px 22px;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: 700;
+}
+.btn:hover {
+  background-color: #ff5a4f;
+  color: #ffffff;
+}
+
+/* 14. Footer (div) */
+.footer {
+  text-align: center;
+  padding: 24px;
+  color: #7d838c;
+  border-top: 1px solid #2e333b;
+  font-size: 0.9rem;
+}
+
+@media (max-width: 600px) {
+  .hero h1 { font-size: 1.9rem; }
+  .navbar a { margin-left: 10px; }
+}
