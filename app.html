@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bull or Bear: 30-Day Market Challenge</title>
+<style>
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:"Segoe UI",Arial,sans-serif; background:#0f172a; color:#e2e8f0; }
+  .wrap { max-width:900px; margin:0 auto; padding:24px; }
+  h1 { margin:0 0 4px; color:#fff; }
+  .sub { color:#94a3b8; margin-bottom:20px; }
+  .grid { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin-bottom:16px; }
+  .stat { background:#1e293b; border-radius:10px; padding:12px; }
+  .stat .label { font-size:12px; color:#94a3b8; text-transform:uppercase; letter-spacing:.05em; }
+  .stat .val { font-size:22px; font-weight:700; margin-top:4px; }
+  canvas { width:100%; height:260px; background:#1e293b; border-radius:10px; display:block; }
+  .news { background:#1e293b; border-left:4px solid #38bdf8; border-radius:8px; padding:12px 14px; margin:16px 0; min-height:48px; }
+  .controls { display:flex; flex-wrap:wrap; gap:10px; align-items:center; }
+  button { border:none; border-radius:8px; padding:10px 18px; font-size:15px; font-weight:600; cursor:pointer; }
+  .buy { background:#16a34a; color:#fff; } .sell { background:#dc2626; color:#fff; }
+  .next { background:#38bdf8; color:#0f172a; } .reset { background:#475569; color:#fff; }
+  button:disabled { opacity:.4; cursor:not-allowed; }
+  input { width:80px; padding:9px; border-radius:8px; border:1px solid #475569; background:#0f172a; color:#fff; font-size:15px; }
+  .up { color:#4ade80; } .down { color:#f87171; }
+  .modal { position:fixed; inset:0; background:rgba(0,0,0,.7); display:none; align-items:center; justify-content:center; }
+  .modal .box { background:#1e293b; padding:28px; border-radius:12px; max-width:420px; text-align:center; }
+  .grade { font-size:56px; font-weight:800; color:#38bdf8; }
+  a { color:#38bdf8; }
+  @media (max-width:640px){ .grid{ grid-template-columns:repeat(2,1fr);} }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>📈 Bull or Bear</h1>
+  <div class="sub">You have $10,000 and 30 trading days. Read the headlines, buy and sell shares of ACME Corp, and try to beat the market. <a href="scratch.html">← Back to my page</a></div>
+
+  <div class="grid">
+    <div class="stat"><div class="label">Day</div><div class="val" id="day">1 / 30</div></div>
+    <div class="stat"><div class="label">Price</div><div class="val" id="price">$100.00</div></div>
+    <div class="stat"><div class="label">Cash</div><div class="val" id="cash">$10,000</div></div>
+    <div class="stat"><div class="label">Portfolio Value</div><div class="val" id="value">$10,000</div></div>
+  </div>
+
+  <canvas id="chart" width="860" height="260"></canvas>
+  <div class="news" id="news">📰 Markets open. ACME Corp starts trading at $100.</div>
+
+  <div class="controls">
+    <label>Shares: <input type="number" id="qty" value="10" min="1"></label>
+    <button class="buy" id="buyBtn">Buy</button>
+    <button class="sell" id="sellBtn">Sell</button>
+    <button class="buy" id="maxBtn" style="background:#15803d">Buy Max</button>
+    <button class="sell" id="sellAllBtn" style="background:#b91c1c">Sell All</button>
+    <button class="next" id="nextBtn">Next Day ▶</button>
+    <button class="reset" id="resetBtn">Restart</button>
+    <span id="held" style="margin-left:auto;color:#94a3b8">Shares held: 0</span>
+  </div>
+</div>
+
+<div class="modal" id="modal"><div class="box">
+  <h2>Market Closed</h2>
+  <div class="grade" id="grade">A</div>
+  <p id="summary"></p>
+  <button class="next" onclick="startGame()">Play Again</button>
+</div></div>
+
+<script>
+const headlines = [
+  {t:"ACME beats earnings expectations by 12%.", d:0.06},
+  {t:"CEO unexpectedly resigns amid board dispute.", d:-0.07},
+  {t:"Fed signals interest rate cut next quarter.", d:0.03},
+  {t:"Fed hints at another rate hike.", d:-0.03},
+  {t:"ACME announces $2B share buyback program.", d:0.04},
+  {t:"Analyst downgrades ACME to 'Sell'.", d:-0.04},
+  {t:"New product launch sells out in 48 hours.", d:0.05},
+  {t:"SEC opens inquiry into ACME accounting.", d:-0.08},
+  {t:"Inflation report comes in cooler than expected.", d:0.025},
+  {t:"Supply chain delays hit ACME factories.", d:-0.035},
+  {t:"Rumor: ACME is an acquisition target.", d:0.05},
+  {t:"Quiet day. Volume is light.", d:0},
+  {t:"Broad market sell-off as recession fears grow.", d:-0.04},
+  {t:"ACME raises its dividend 10%.", d:0.02}
+];
+let day, price, cash, shares, history, startPrice;
+const $ = id => document.getElementById(id);
+const fmt = n => n.toLocaleString("en-US",{style:"currency",currency:"USD"});
+
+function startGame(){
+  day=1; price=100; cash=10000; shares=0; history=[100]; startPrice=100;
+  $("modal").style.display="none";
+  $("news").textContent="📰 Markets open. ACME Corp starts trading at $100.";
+  render();
+}
+function render(){
+  const value = cash + shares*price;
+  $("day").textContent = `${day} / 30`;
+  const prev = history[history.length-2] ?? price;
+  $("price").innerHTML = `${fmt(price)} <span class="${price>=prev?'up':'down'}" style="font-size:14px">${price>=prev?'▲':'▼'}</span>`;
+  $("cash").textContent = fmt(cash);
+  $("value").innerHTML = `<span class="${value>=10000?'up':'down'}">${fmt(value)}</span>`;
+  $("held").textContent = `Shares held: ${shares}`;
+  $("sellBtn").disabled = $("sellAllBtn").disabled = shares===0;
+  $("buyBtn").disabled = $("maxBtn").disabled = cash < price;
+  draw();
+}
+function draw(){
+  const c=$("chart"), x=c.getContext("2d"), W=c.width, H=c.height, p=30;
+  x.clearRect(0,0,W,H);
+  const min=Math.min(...history)*0.95, max=Math.max(...history)*1.05;
+  x.strokeStyle="#334155"; x.lineWidth=1; x.fillStyle="#64748b"; x.font="11px Segoe UI";
+  for(let i=0;i<=4;i++){ const y=p+(H-2*p)*i/4; x.beginPath(); x.moveTo(p,y); x.lineTo(W-10,y); x.stroke();
+    x.fillText("$"+(max-(max-min)*i/4).toFixed(0),2,y+4); }
+  x.beginPath(); x.lineWidth=2.5;
+  x.strokeStyle = price>=startPrice ? "#4ade80" : "#f87171";
+  history.forEach((v,i)=>{ const px=p+(W-p-10)*i/29, py=p+(H-2*p)*(1-(v-min)/(max-min)); i?x.lineTo(px,py):x.moveTo(px,py); });
+  x.stroke();
+}
+function trade(n){
+  if(n>0){ n=Math.min(n,Math.floor(cash/price)); cash-=n*price; shares+=n; }
+  else { n=Math.min(-n,shares); cash+=n*price; shares-=n; }
+  render();
+}
+function nextDay(){
+  if(day>=30) return endGame();
+  let drift=(Math.random()-0.5)*0.04, msg="📰 Normal trading day.";
+  if(Math.random()<0.45){ const h=headlines[Math.floor(Math.random()*headlines.length)]; drift+=h.d; msg="📰 "+h.t; }
+  price=Math.max(5, +(price*(1+drift)).toFixed(2));
+  history.push(price); day++;
+  $("news").textContent=msg;
+  render();
+  if(day>=30) setTimeout(endGame,400);
+}
+function endGame(){
+  const value=cash+shares*price, myRet=(value/10000-1)*100, mktRet=(price/startPrice-1)*100, beat=myRet-mktRet;
+  let g = beat>15?"A+":beat>5?"A":beat>0?"B":beat>-5?"C":beat>-15?"D":"F";
+  $("grade").textContent=g;
+  $("summary").innerHTML=`Final value: <b>${fmt(value)}</b><br>Your return: <b>${myRet.toFixed(1)}%</b><br>Buy-and-hold return: <b>${mktRet.toFixed(1)}%</b><br>${beat>0?"You beat the market! 🐂":"The market beat you. 🐻"}`;
+  $("modal").style.display="flex";
+}
+$("buyBtn").onclick=()=>trade(+$("qty").value||0);
+$("sellBtn").onclick=()=>trade(-(+$("qty").value||0));
+$("maxBtn").onclick=()=>trade(1e9);
+$("sellAllBtn").onclick=()=>trade(-1e9);
+$("nextBtn").onclick=nextDay;
+$("resetBtn").onclick=startGame;
+startGame();
+</script>
+</body>
+</html>
